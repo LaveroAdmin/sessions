@@ -20,7 +20,7 @@ class Sessions extends Extension
 
     public static function import(): void
     {
-        parent::createMenu('Sessions & Audit', 'sessions', 'icon-user-shield', 0, [
+        parent::createMenu('Sessions & Audit', '', 'icon-user-shield', 0, [
             ['title' => 'Active Sessions', 'path' => 'sessions', 'uri' => 'sessions', 'icon' => 'icon-desktop'],
             ['title' => 'Login History', 'path' => 'sessions/logs', 'uri' => 'sessions/logs', 'icon' => 'icon-history'],
         ]);
