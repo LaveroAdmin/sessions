@@ -11,6 +11,13 @@ use Illuminate\Support\ServiceProvider;
 
 class SessionsServiceProvider extends ServiceProvider
 {
+    /**
+     * Request-scoped cache for admin_login_logs table existence.
+     *
+     * @var array<string, bool>
+     */
+    protected static array $tableExistsCache = [];
+
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
@@ -21,7 +28,11 @@ class SessionsServiceProvider extends ServiceProvider
         $record = static function (string $eventName, $user = null, ?string $username = null): void {
             try {
                 $model = new AdminLoginLog();
-                if (!Schema::connection($model->getConnectionName())->hasTable('admin_login_logs')) {
+                $conn = (string) ($model->getConnectionName() ?: config('database.default'));
+                if (!isset(static::$tableExistsCache[$conn])) {
+                    static::$tableExistsCache[$conn] = Schema::connection($conn)->hasTable('admin_login_logs');
+                }
+                if (!static::$tableExistsCache[$conn]) {
                     return;
                 }
                 AdminLoginLog::create([
