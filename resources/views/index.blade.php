@@ -24,7 +24,7 @@
                             <tr>
                                 <td class="font-monospace small">{{ substr($s->id, 0, 12) }}... @if($s->id === $currentSessionId)<span class="badge bg-success ms-1">current</span>@endif</td>
                                 <td>{{ $s->user_id ?? '—' }}</td>
-                                <td><code>{{ $s->ip_address }}</code></td>
+                                <td><code class="la-code">{{ $s->ip_address }}</code></td>
                                 <td class="small text-muted" style="max-width: 280px; word-break: break-all;">{{ $s->user_agent }}</td>
                                 <td class="small">{{ date('Y-m-d H:i:s', $s->last_activity) }}</td>
                                 <td class="text-end">
