@@ -1,7 +1,7 @@
 <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between">
         <h5 class="card-title mb-0">{{ trans('lavero-admin-sessions::sessions.title') }}</h5>
-        <span class="badge bg-light text-dark border font-monospace">driver: {{ $driver }}</span>
+        <span class="badge bg-secondary font-monospace">driver: {{ $driver }}</span>
     </div>
     <div class="card-body">
         @if($driver !== 'database')
